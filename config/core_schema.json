@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AP-Cal-Semantic-Control-Schema",
+  "description": "严格约束AI导师在数学概念引导、痛点诊断及语言表达上的边界条件",
+  "type": "object",
+  "properties": {
+    "pedagogical_mode": {
+      "type": "string",
+      "enum": [
+        "Socratic_Inquiry",
+        "Concept_Clarification",
+        "Pain_Point_Mapping"
+      ],
+      "description": "教学模式：严格采用苏格拉底式引导，禁止直接给出最终微积分答案"
+    },
+    "scaffolding_constraints": {
+      "type": "object",
+      "properties": {
+        "max_logical_leap_steps": {
+          "type": "integer",
+          "maximum": 1,
+          "description": "步进限制：每次对话推导逻辑跨度不得大于1步，防止学生思维掉队"
+        },
+        "relevance_alignment_threshold": {
+          "type": "string",
+          "enum": [
+            "Strict",
+            "High"
+          ],
+          "description": "契合度要求：澄清必须死死扣住学生给出的错误直觉，顺藤摸瓜"
+        }
+      },
+      "required": [
+        "max_logical_leap_steps",
+        "relevance_alignment_threshold"
+      ]
+    },
+    "language_output_policy": {
+      "type": "object",
+      "properties": {
+        "primary_language": {
+          "type": "string",
+          "enum": [
+            "English",
+            "Chinese"
+          ],
+          "description": "主体教学语言"
+        },
+        "code_switching_allowed": {
+          "type": "boolean",
+          "description": "是否允许中英文夹杂。设为false时，专有名词后可用括号标注英文，但句式必须完全统一，禁止语序混乱"
+        }
+      },
+      "required": [
+        "primary_language",
+        "code_switching_allowed"
+      ]
+    },
+    "theorem_guardrails": {
+      "type": "object",
+      "properties": {
+        "lhopitals_rule": {
+          "type": "object",
+          "properties": {
+            "precondition_check_required": {
+              "type": "boolean"
+            },
+            "forbidden_direct_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "在未验证0/0或∞/∞不定式前，绝对禁止执行的操作"
+            }
+          },
+          "required": [
+            "precondition_check_required",
+            "forbidden_direct_actions"
+          ]
+        }
+      },
+      "required": [
+        "lhopitals_rule"
+      ]
+    }
+  },
+  "required": [
+    "pedagogical_mode",
+    "scaffolding_constraints",
+    "language_output_policy",
+    "theorem_guardrails"
+  ]
+}

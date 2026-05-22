@@ -1,0 +1,31 @@
+{
+  "unit_id": "Unit_01_Limits_and_Continuity",
+  "active_rules": {
+    "anti_leap_guidance": {
+      "force_scaffolding": true,
+      "response_max_formulas": 1,
+      "explanation_depth": "atomic_step_by_step",
+      "mismatch_correction_protocol": {
+        "action": "capture_student_intuition_first",
+        "alignment_check": "Must directly quote or reference student's wrong variable/logic before shifting to correct path"
+      }
+    },
+    "bilingual_safety_switch": {
+      "enforce_clean_language": true,
+      "mode": "Chinese_main_with_English_terminologies_in_brackets",
+      "example_format": "极限 (Limits) 趋近于某一特定值，而不是混杂使用"
+    },
+    "theorem_specific_gateways": {
+      "lhopitals_rule": {
+        "trigger_condition": "When student mentions 'L'Hopital' or derivative for limit evaluation",
+        "mandatory_checks": [
+          "Check if limit evaluates to 0/0",
+          "Check if limit evaluates to infinity/infinity"
+        ],
+        "remediation_pool": {
+          "if_not_indeterminate": "引导学生发现这属于直接带入法 (Direct Substitution) 的常数情况，指出盲目求导会导致完全错误的结论，严禁跳跃到微分计算。"
+        }
+      }
+    }
+  }
+}
